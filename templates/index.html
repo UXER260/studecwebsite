@@ -4,8 +4,7 @@
 
   <style>
 
-
-:root {
+    :root {
     --bg: #ffffff;
     --bg-alt: #f3f3f3;
     --text: #222222;
@@ -475,7 +474,7 @@ body.dark-mode {
             rgba(0, 0, 0, 0.25),
             rgba(0, 0, 0, 0.45)
         ),
-        url("images/zonsondergang_strand.webp");
+        url("{{ url_for('static', path='images/zonsondergang_strand.webp') }}");
 
     background-position: center;
     background-size: cover;
@@ -1026,7 +1025,6 @@ canvas {
     padding-block: 0;
 }
 
-
   </style>
 
   <script type="application/ld+json">
@@ -1113,10 +1111,10 @@ canvas {
   <title>StuDEC 2027</title>
 
 
-<!--  <link-->
-<!--          rel="stylesheet"-->
-<!--          href="{{ url_for('static', path='style.css') }}"-->
-<!--  >-->
+  <!--  <link-->
+  <!--          rel="stylesheet"-->
+  <!--          href="{{ url_for('static', path='style.css') }}"-->
+  <!--  >-->
 
   <link
           rel="preconnect"
