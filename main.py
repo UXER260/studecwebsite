@@ -27,22 +27,36 @@ async def serve_homepage(request: Request):
 async def serve_homepage(request: Request):
     if request.url.query == "0":  # Verificatie zodat niet zomaar alle bezoeken aan /qr meetellen aan de scan teller. (https://studec27.org/qr?0)
 
-        file_path = Path("qr_scans.json")
+        file_path = Path("stats.json")
         file_path.touch(exist_ok=True)  # Creates the file if missing; does nothing if it exists
 
         with file_path.open("r", encoding="utf-8") as f:
             try:
-                qr_scans: dict = json.load(f)
+                stats: dict = json.load(f)
             except json.JSONDecodeError:
-                print("`qr_scans.json` was malformed, resetting.")
-                qr_scans = {}
+                print("`stats.json` was malformed, resetting.")
+                stats = {}
 
-        scans = qr_scans.get("qr_scans", 0)
-        qr_scans["qr_scans"] = scans + 1
+        scans = stats.get("qr_scans", 0)
+        stats["qr_scans"] = scans + 1
         with file_path.open("w", encoding="utf-8") as w:
-            json.dump(obj=qr_scans, fp=w)
+            json.dump(obj=stats, fp=w)
 
     return responses.RedirectResponse(url="https://www.friendsofdvr.com/event-details-registration/studec-2027-texel-the-netherlands")
+
+@app.get("/stats/")
+async def get_stats():
+    file_path = Path("stats.json")
+    file_path.touch(exist_ok=True)  # Creates the file if missing; does nothing if it exists
+
+    with file_path.open("r", encoding="utf-8") as f:
+        try:
+            stats: dict = json.load(f)
+        except json.JSONDecodeError:
+            print("`stats.json` was malformed, resetting.")
+            stats = {}
+
+    return stats
 
 
 @app.get("/dev/pull")
