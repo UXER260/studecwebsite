@@ -1,4 +1,3 @@
-
 :root {
     --bg: #ffffff;
     --bg-alt: #f3f3f3;
@@ -275,6 +274,12 @@ body.dark-mode {
         transform 0.2s ease;
 }
 
+.register-btn {
+    display: flex;
+    width: fit-content;
+    margin: 0 auto;
+}
+
 .btn-primary:hover {
     background: var(--accent-dark);
     transform: translateY(-1px);
@@ -433,11 +438,10 @@ body.dark-mode {
     text-align: center;
 }
 
-
 .hero img.hero-sticker {
     position: relative;
-    height: clamp(5rem,  20vw, 200px);
-    width: clamp(5rem,  20vw, 200px);
+    height: clamp(5rem, 20vw, 200px);
+    width: clamp(5rem, 20vw, 200px);
     max-width: none;
     left: -10%;
     top: -40%;
@@ -446,6 +450,7 @@ body.dark-mode {
     margin: 50px 0px;
     padding: 0px 0px;
 }
+
 .hero::before {
     content: "";
     position: fixed;
@@ -550,6 +555,7 @@ body.dark-mode {
     font-weight: 700;
     line-height: 1;
 }
+
 /* =========================
    QUOTE
    ========================= */
@@ -576,7 +582,6 @@ body.dark-mode {
     font-size: clamp(1.1rem, 2.5vw, 1.7rem);
     font-weight: 500;
     line-height: 1.4;
-
 }
 
 /* =========================
@@ -625,47 +630,6 @@ body.dark-mode {
 
 .custom-list li {
     margin-bottom: 7px;
-}
-
-/* =========================
-   FEES
-   ========================= */
-
-.fees-grid {
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(min(100%, 230px), 1fr)
-    );
-
-    gap: clamp(20px, 3vw, 35px);
-}
-
-.fee-card {
-    padding: clamp(22px, 4vw, 35px);
-
-    border: 1px solid var(--border);
-    background: var(--bg);
-
-    text-align: center;
-    box-shadow: var(--shadow);
-}
-
-.fee-card h3 {
-    margin: 0 0 8px;
-
-    font-family: 'Raleway', sans-serif;
-    font-size: clamp(1.15rem, 2vw, 1.5rem);
-}
-
-.fee-card .price {
-    margin: 0 0 10px;
-
-    color: var(--accent);
-
-    font-family: 'Raleway', sans-serif;
-    font-size: clamp(1.7rem, 4vw, 2.7rem);
-    font-weight: 700;
 }
 
 /* =========================
@@ -889,4 +853,168 @@ iframe,
 video,
 canvas {
     max-width: 100%;
+}
+
+/* =========================
+   FEES & SPLIT REGISTER
+   ========================= */
+
+.register-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+
+    border: 1px solid var(--border);
+    background: var(--bg);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.register-split-content {
+    container-type: inline-size;
+    container-name: register-content;
+
+    padding: clamp(24px, 4vw, 40px);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.fees-grid {
+    width: 100%;
+    margin-bottom: 6px;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 22px);
+}
+
+.fee-card {
+    min-width: 0;
+    padding: clamp(16px, 2.2vw, 24px);
+
+    border: 1px solid var(--border);
+    background: var(--bg-alt);
+
+    text-align: center;
+}
+
+.fee-card h3 {
+    margin: 0 0 6px;
+
+    font-family: 'Raleway', sans-serif;
+    font-size: clamp(1rem, 1.35vw, 1.2rem);
+    line-height: 1.2;
+}
+
+.fee-card .price {
+    margin: 0 0 6px;
+
+    color: var(--accent);
+
+    font-family: 'Raleway', sans-serif;
+    font-size: clamp(1.4rem, 2.4vw, 2rem);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.fee-card p:last-child {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.35;
+    color: var(--muted);
+}
+
+.register-split-content h3 {
+    margin: 0;
+
+    font-family: 'Raleway', sans-serif;
+    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+    line-height: 1.2;
+}
+
+.register-split-content p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.register-split-content .register-btn {
+    margin: 6px 0 0;
+    font-size: 1rem;
+    padding: 12px 22px;
+}
+
+@container register-content (max-width: 340px) {
+    .fees-grid {
+        width: 100%;
+        grid-template-columns: 1fr;
+    }
+}
+
+.register-split-media {
+    position: relative;
+    min-height: 320px;
+    overflow: hidden;
+}
+
+.register-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.register-qr-overlay {
+    position: absolute;
+    right: clamp(14px, 2.5vw, 24px);
+    bottom: clamp(14px, 2.5vw, 24px);
+    z-index: 2;
+
+    padding: 10px;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #222222;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.register-qr-img {
+    width: clamp(88px, 11vw, 124px);
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    display: block;
+}
+
+.register-qr-caption {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+@media (max-width: 768px) {
+    .register-split {
+        grid-template-columns: 1fr;
+    }
+
+    .fees-grid {
+        width: 100%;
+    }
+
+    .register-qr-overlay {
+        display: none;
+    }
+}
+
+
+#fees {
+    padding-block: 0;
 }
