@@ -24,7 +24,7 @@ async def serve_homepage(request: Request):
     return templates.TemplateResponse("index.html", {"request": request})
 
 @app.get("/q")
-async def serve_homepage(request: Request):
+async def qr_shortlink(request: Request):
     if request.url.query == "0":  # Verificatie zodat niet zomaar alle bezoeken aan /qr meetellen aan de scan teller. (https://studec27.org/qr?0)
 
         file_path = Path("stats.json")
