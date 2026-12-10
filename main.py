@@ -5,6 +5,7 @@ from fastapi.templating import Jinja2Templates
 import uvicorn
 from fastapi.staticfiles import StaticFiles
 
+
 # Initialize the FastAPI app
 app = FastAPI(title="Event Landing Page")
 
