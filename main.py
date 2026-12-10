@@ -1,6 +1,8 @@
+import json
 import subprocess
+from pathlib import Path
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, responses
 from fastapi.templating import Jinja2Templates
 import uvicorn
 from fastapi.staticfiles import StaticFiles
@@ -18,11 +20,36 @@ templates = Jinja2Templates(directory="templates")
 @app.get("/")
 async def serve_homepage(request: Request):
     # Render the index.html template when visiting the root URL
+
     return templates.TemplateResponse("index.html", {"request": request})
+
+@app.get("/q")
+async def serve_homepage(request: Request):
+    if request.url.query == "0":  # Verificatie zodat niet zomaar alle bezoeken aan /qr meetellen aan de scan teller. (https://studec27.org/qr?0)
+
+        file_path = Path("qr_scans.json")
+        file_path.touch(exist_ok=True)  # Creates the file if missing; does nothing if it exists
+
+        with file_path.open("r", encoding="utf-8") as f:
+            try:
+                qr_scans: dict = json.load(f)
+            except json.JSONDecodeError:
+                print("`qr_scans.json` was malformed, resetting.")
+                qr_scans = {}
+
+        scans = qr_scans.get("qr_scans", 0)
+        qr_scans["qr_scans"] = scans + 1
+        with file_path.open("w", encoding="utf-8") as w:
+            json.dump(obj=qr_scans, fp=w)
+
+    return responses.RedirectResponse(url="https://www.friendsofdvr.com/event-details-registration/studec-2027-texel-the-netherlands")
+
 
 @app.get("/dev/pull")
 async def pull(request: Request):
     return subprocess.run(["git", "pull"], capture_output=True)
+
+
 
 if __name__ == "__main__":
     # Run the server on http://127.0.0.1:8000
