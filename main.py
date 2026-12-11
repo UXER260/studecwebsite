@@ -44,7 +44,7 @@ async def qr_shortlink(request: Request):
 
     return responses.RedirectResponse(url="https://docs.google.com/forms/d/e/1FAIpQLSdMVul-aAQ8eJiUb4yb9OAXGAQebdNshhz3dji2O1fEpa-JlA/viewform?pli=1&pli=1&pli=1&pli=1")
 
-@app.get("/stats/")
+@app.get("/dev/stats/")
 async def get_stats():
     file_path = Path("stats.json")
     file_path.touch(exist_ok=True)  # Creates the file if missing; does nothing if it exists
