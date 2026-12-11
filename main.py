@@ -42,7 +42,7 @@ async def qr_shortlink(request: Request):
         with file_path.open("w", encoding="utf-8") as w:
             json.dump(obj=stats, fp=w)
 
-    return responses.RedirectResponse(url="https://www.friendsofdvr.com/event-details-registration/studec-2027-texel-the-netherlands")
+    return responses.RedirectResponse(url="https://docs.google.com/forms/d/e/1FAIpQLSdMVul-aAQ8eJiUb4yb9OAXGAQebdNshhz3dji2O1fEpa-JlA/viewform?pli=1&pli=1&pli=1&pli=1")
 
 @app.get("/stats/")
 async def get_stats():
@@ -80,5 +80,5 @@ async def match_github(request: Request):
 
 
 if __name__ == "__main__":
-    # Run the server on http://127.0.0.1:8000
-    uvicorn.run("main:app", host="0.0.0.0", port=6522, reload=True)
+    uvicorn.run("main:app", host="localhost", port=6522, reload=True)
+    # uvicorn.run("main:app", host="0.0.0.0", port=6522, reload=True)
