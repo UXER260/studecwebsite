@@ -59,9 +59,23 @@ async def get_stats():
     return stats
 
 
-@app.get("/dev/pull")
-async def pull(request: Request):
-    return subprocess.run(["git", "pull"], capture_output=True)
+@app.get("/dev/fetch_reset")
+async def match_github(request: Request):
+  fetch = subprocess.run(
+      ["git", "fetch", "origin", "master"], capture_output=True, text=True
+  )
+  reset = subprocess.run(
+      ["git", "reset", "--hard", "origin/master"],
+      capture_output=True,
+      text=True,
+  )
+  return {
+      "fetch_stdout": fetch.stdout,
+      "fetch_stderr": fetch.stderr,
+      "reset_stdout": reset.stdout,
+      "reset_stderr": reset.stderr,
+      "returncode": reset.returncode,
+  }
 
 
 
